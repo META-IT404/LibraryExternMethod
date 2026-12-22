@@ -110,7 +110,6 @@ namespace LibraryExternMethod
                 LibraryExternMethod.ClickButton(intPtr, nameClass, nameWindow);
             }
         }
-        public static bool Click { get; set; }
         public static void ClickMouse(IntPtr ptr, string nameClass, string nameWindow, int lowX, int hightY)
         {
             foreach (object obj in LibraryExternMethod.GetAllChildrenWindowHandles(ptr, 20))
@@ -125,7 +124,6 @@ namespace LibraryExternMethod
                     {
                         LibraryExternMethod.SendMessage(intPtr2, WM_LBUTTONDOWN, IntPtr.Zero, LibraryExternMethod.MakeParam(lowX, hightY));
                         LibraryExternMethod.SendMessage(intPtr2, WM_LBUTTONUP, IntPtr.Zero, LibraryExternMethod.MakeParam(lowX, hightY));
-                        Click = true;
                     }
                 }
                 LibraryExternMethod.ClickMouse(intPtr, nameClass, nameWindow, lowX, hightY);
